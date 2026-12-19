@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges">
+  <rect width="32" height="32" rx="4" fill="#0b0d12"/>
+  <!-- T-tetromino in classic purple with 3D bevel -->
+  <!-- Top block -->
+  <rect x="11" y="6" width="10" height="10" fill="#a000f0"/>
+  <polygon points="11,6 21,6 19,8 13,8" fill="rgba(255,255,255,0.45)"/>
+  <polygon points="11,6 13,8 13,14 11,16" fill="rgba(255,255,255,0.45)"/>
+  <polygon points="11,16 13,14 19,14 21,16" fill="rgba(0,0,0,0.45)"/>
+  <polygon points="21,6 19,8 19,14 21,16" fill="rgba(0,0,0,0.45)"/>
+  <!-- Bottom-left block -->
+  <rect x="1" y="16" width="10" height="10" fill="#a000f0"/>
+  <polygon points="1,16 11,16 9,18 3,18" fill="rgba(255,255,255,0.45)"/>
+  <polygon points="1,16 3,18 3,24 1,26" fill="rgba(255,255,255,0.45)"/>
+  <polygon points="1,26 3,24 9,24 11,26" fill="rgba(0,0,0,0.45)"/>
+  <polygon points="11,16 9,18 9,24 11,26" fill="rgba(0,0,0,0.45)"/>
+  <!-- Bottom-middle block -->
+  <rect x="11" y="16" width="10" height="10" fill="#a000f0"/>
+  <polygon points="11,16 21,16 19,18 13,18" fill="rgba(255,255,255,0.45)"/>
+  <polygon points="11,16 13,18 13,24 11,26" fill="rgba(255,255,255,0.45)"/>
+  <polygon points="11,26 13,24 19,24 21,26" fill="rgba(0,0,0,0.45)"/>
+  <polygon points="21,16 19,18 19,24 21,26" fill="rgba(0,0,0,0.45)"/>
+  <!-- Bottom-right block -->
+  <rect x="21" y="16" width="10" height="10" fill="#a000f0"/>
+  <polygon points="21,16 31,16 29,18 23,18" fill="rgba(255,255,255,0.45)"/>
+  <polygon points="21,16 23,18 23,24 21,26" fill="rgba(255,255,255,0.45)"/>
+  <polygon points="21,26 23,24 29,24 31,26" fill="rgba(0,0,0,0.45)"/>
+  <polygon points="31,16 29,18 29,24 31,26" fill="rgba(0,0,0,0.45)"/>
+</svg>
