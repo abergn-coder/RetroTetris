@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Retro Tetris Arcade</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="viewport-stage">
+      <div class="arcade-cabinet" id="cabinet">
+        <div class="marquee">
+          <h1>T E T R I S</h1>
+          <div class="marquee-decor">
+            <span>● ARCADE SYSTEM ●</span>
+            <span id="gamepad-indicator">JOYSTICK: OFF</span>
+            <span>INSERT COIN</span>
+          </div>
+        </div>
+
+        <div class="screen-container">
+          <!-- CRT Overlays -->
+          <div class="crt-overlay" aria-hidden="true"></div>
+          <div class="crt-glare" aria-hidden="true"></div>
+
+          <!-- Start / Title Screen Overlay -->
+          <div class="overlay-screen start-screen" id="start-screen">
+            <div class="logo-block-wrapper">
+              <div class="overlay-title logo-title">TETRIS</div>
+              <div class="logo-sub">NES EDITION</div>
+            </div>
+
+            <div class="overlay-subtitle flash-text">TRYCK ENTER FÖR ATT STARTA</div>
+            <div class="overlay-hint start-sub-prompt">eller FIRE på joystick</div>
+
+            <div class="leaderboard-container">
+              <div class="leaderboard-header">TOPP 5 HIGH SCORES</div>
+              <div id="start-leaderboard-list"></div>
+            </div>
+
+            <div class="overlay-hint">
+              Piltangenter / Joystick för att styra.<br />
+              PRESS M TO MUTE MUSIC · S = LJUD · G = GHOST
+            </div>
+          </div>
+
+          <!-- Initials Entry Screen Overlay -->
+          <div
+            class="overlay-screen gameover-overlay"
+            id="leaderboard-input-screen"
+            hidden
+          >
+            <div class="overlay-title record-title">NYTT REKORD!</div>
+            <div class="overlay-subtitle">Skriv in dina initialer (3 tecken):</div>
+
+            <div class="initials-input-container" role="group" aria-label="Initialer">
+              <span id="char-1" class="initial-char cursor-active">A</span>
+              <span id="char-2" class="initial-char">A</span>
+              <span id="char-3" class="initial-char">A</span>
+            </div>
+
+            <div class="overlay-hint">
+              Skriv på tangentbordet eller styr med joystick<br />
+              (Upp/Ned = bokstav · Vänster/Höger = position · Fire/Enter = spara)
+            </div>
+          </div>
+
+          <!-- Game Over Overlay -->
+          <div class="overlay-screen gameover-overlay" id="gameover-screen" hidden>
+            <div class="overlay-title gameover-title">GAME OVER</div>
+            <div class="overlay-subtitle flash-text">TRYCK ENTER FÖR OMSTART</div>
+
+            <div class="leaderboard-container">
+              <div class="leaderboard-header">TOPP 5 HIGH SCORES</div>
+              <div id="gameover-leaderboard-list"></div>
+            </div>
+
+            <div class="overlay-hint" id="gameover-score-info">
+              Ditt resultat: 0
+            </div>
+          </div>
+
+          <!-- Paused Overlay -->
+          <div class="overlay-screen" id="pause-screen" hidden>
+            <div class="overlay-title pause-title">PAUS</div>
+            <div class="overlay-subtitle flash-text">TRYCK ESC / P FÖR ATT FORTSÄTTA</div>
+            <div class="overlay-hint" id="pause-score-info">Resultat: 0</div>
+          </div>
+
+          <!-- Playfield Canvas -->
+          <div class="game-canvas-wrapper">
+            <canvas id="game-board" width="300" height="600"></canvas>
+          </div>
+
+          <!-- Retro Sidebar Panel -->
+          <aside class="sidebar">
+            <div class="side-panel">
+              <div class="panel-label">SCORE</div>
+              <div class="panel-value" id="score-val">000000</div>
+            </div>
+
+            <div class="side-panel stats-pair">
+              <div class="stat-half">
+                <div class="panel-label">LEVEL</div>
+                <div class="panel-value pink" id="level-val">00</div>
+              </div>
+              <div class="stat-divider" aria-hidden="true"></div>
+              <div class="stat-half">
+                <div class="panel-label">LINES</div>
+                <div class="panel-value green" id="lines-val">00/10</div>
+              </div>
+            </div>
+
+            <div class="side-panel">
+              <div class="panel-label">NEXT</div>
+              <div id="next-canvas-wrapper">
+                <canvas id="next-board" width="80" height="80"></canvas>
+              </div>
+            </div>
+
+            <div class="side-panel controls-panel">
+              <div class="instructions-title">KONTROLLER</div>
+              <div class="instructions">
+                <div class="instruction-item">
+                  <span>Flytta</span>
+                  <span class="instruction-key">PILAR</span>
+                </div>
+                <div class="instruction-item">
+                  <span>Rotera</span>
+                  <span class="instruction-key">UPP / FIRE</span>
+                </div>
+                <div class="instruction-item">
+                  <span>Soft Drop</span>
+                  <span class="instruction-key">NED</span>
+                </div>
+                <div class="instruction-item">
+                  <span>Hard Drop</span>
+                  <span class="instruction-key">SPACE</span>
+                </div>
+                <div class="instruction-item">
+                  <span>Pausa</span>
+                  <span class="instruction-key">ESC / P</span>
+                </div>
+              </div>
+
+              <div class="toggle-row">
+                <button type="button" class="sound-toggle-btn pink enabled" id="music-btn" aria-label="Musik på eller av">
+                  <span>MUSIK:</span>
+                  <svg class="speaker-icon" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M2 6h3l4-4v12l-4-4H2z" fill="currentColor"/>
+                    <path class="waves" d="M11 5.2a4 4 0 0 1 0 5.6M13 3.2a6.8 6.8 0 0 1 0 9.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                    <path class="mute-x" d="M11 5.5l4 5M15 5.5l-4 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                </button>
+                <button type="button" class="sound-toggle-btn enabled" id="sfx-btn" aria-label="Ljudeffekter på eller av">
+                  <span>LJUD:</span>
+                  <svg class="speaker-icon" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M2 6h3l4-4v12l-4-4H2z" fill="currentColor"/>
+                    <path class="waves" d="M11 5.2a4 4 0 0 1 0 5.6M13 3.2a6.8 6.8 0 0 1 0 9.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                    <path class="mute-x" d="M11 5.5l4 5M15 5.5l-4 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                </button>
+              </div>
+              <button type="button" class="sound-toggle-btn ghost-btn enabled" id="ghost-btn">
+                GHOST: PÅ (G)
+              </button>
+
+              <div class="mute-banner" id="mute-banner">PRESS M TO MUTE MUSIC</div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <footer>NES EDITION &copy; 2026 RETROSPEL · v2.0</footer>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
